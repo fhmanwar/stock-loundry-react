@@ -13,7 +13,10 @@ export interface StockItem {
   lastUpdated: string;
   description?: string;
   sortOrder: number; // Menentukan urutan tampilan barang
+  barcode?: string; // Barcode barang untuk scanning
   usagePerShift?: number; // Konsumsi rata-rata per 1 shift (3 shift = 1 hari)
+  tanggalPengajuan?: string; // Tanggal barang diajukan untuk dimusnahkan
+  proyeksiPemusnahan?: string; // Estimasi tanggal barang akan dimusnahkan secara fisik
 }
 
 export interface UsageConfig {
@@ -32,9 +35,26 @@ export interface TransactionRecord {
   sourceLocation: string;
   targetLocation?: string;
   timestamp: string;
+  unit?: string; // Satuan barang
   note?: string; // Keterangan tambahan untuk transaksi
   shift?: string; // Shift 1, 2, atau 3
   status?: 'PENDING' | 'COMPLETED'; // Status khusus untuk workflow pemusnahan
+  pic?: string; // Person In Charge
+}
+
+export interface DeliveryItem {
+  id?: string;
+  name: string;
+  quantity: number;
+  unit: string;
+}
+
+export interface DeliveryNote {
+  id?: string;
+  number: string;
+  date: string;
+  vendorId?: string;
+  items: DeliveryItem[];
 }
 
 export interface StockInsight {

@@ -1,6 +1,6 @@
 {
   "name": "STOLDRY @COPYRIGHT SURYADINATA",
-  "description": "Professional Inventory System with Local-First Persistence and Google Sheets Cloud Backup.",
+  "description": "Professional Inventory System with specialized QR catalog, refined action menus, and Google Sheets cloud backup.",
   "requestFramePermissions": [
     "camera",
     "microphone"
